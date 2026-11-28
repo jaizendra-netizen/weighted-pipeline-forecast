@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>weighted-pipeline-forecast | OneGTMLab</title>
+<meta name="description" content="Ruby CLI and library: weighted sales forecast, pipeline coverage and quota gap from a deals CSV, MIT">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b1f23}pre{background:#f6f8fa;padding:1rem;overflow:auto}code{background:#f6f8fa;padding:.1em .3em}table{border-collapse:collapse}td,th{border:1px solid #d0d7de;padding:.3rem .6rem}</style>
+</head><body>
+<main>
+<h1 dir="auto">weighted-pipeline-forecast</h1>
+<p dir="auto">A small Ruby library and command-line tool for a <a href="https://www.onegtmlab.dev/glossary/sales-forecast">sales forecast</a> from your open deals:<br>
+each deal counts at the probability of its stage, and with a quota it also reports pipeline coverage and the gap. The stage<br>
+probabilities are a table you set. Offline, no dependencies. Built by <a href="https://www.onegtmlab.dev/glossary/sales-forecast">OneGTMLab</a> (GTM engineering for B2B teams).</p>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">gem install weighted-pipeline-forecast</pre></div>
+<div class="highlight highlight-source-csv" dir="auto"><pre class="notranslate"><span class="pl-en">deal</span><span class="pl-k">,</span><span class="pl-en">amount</span><span class="pl-k">,</span><span class="pl-en">stage</span>
+<span class="pl-s">a</span><span class="pl-k">,</span><span class="pl-s">10000</span><span class="pl-k">,</span><span class="pl-s">discovery</span>
+<span class="pl-s">b</span><span class="pl-k">,</span><span class="pl-s">20000</span><span class="pl-k">,</span><span class="pl-s">proposal</span>
+<span class="pl-s">c</span><span class="pl-k">,</span><span class="pl-s">50000</span><span class="pl-k">,</span><span class="pl-s">commit</span></pre></div>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">weighted-pipeline-forecast deals.csv --quota 100000
+<span class="pl-c"><span class="pl-c">#</span> discovery      1 deals        10000 open x 10% =         1000</span>
+<span class="pl-c"><span class="pl-c">#</span> proposal       1 deals        20000 open x 40% =         8000</span>
+<span class="pl-c"><span class="pl-c">#</span> commit         1 deals        50000 open x 90% =        45000</span>
+<span class="pl-c"><span class="pl-c">#</span> open pipeline 80000, weighted forecast 54000</span>
+<span class="pl-c"><span class="pl-c">#</span> pipeline coverage 0.8x, forecast gap to quota 46000</span></pre></div>
+<p dir="auto">Default stages are discovery 10%, proposal 40%, negotiation 70%, commit 90%; pass <code class="notranslate">--stages name=0.2,name=0.6</code> to use your own.<br>
+Stages not in the table are listed and not counted. See the <a href="https://www.onegtmlab.dev/glossary/sales-forecast">sales forecast glossary entry</a>.</p>
+<h2 dir="auto">Test</h2>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">ruby test/run.rb</pre></div>
+</main>
+<footer><p>Source: <a href="https://github.com/jaizendra-netizen/weighted-pipeline-forecast">github.com/jaizendra-netizen/weighted-pipeline-forecast</a>. Maintained by <a href="https://www.onegtmlab.dev">OneGTMLab</a>.</p></footer>
+</body></html>

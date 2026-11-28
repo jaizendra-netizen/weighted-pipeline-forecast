@@ -1,0 +1,10 @@
+{
+  "name": "weighted-pipeline-forecast",
+  "description": "Ruby CLI and library: weighted sales forecast, pipeline coverage and quota gap from a deals CSV, MIT",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}
