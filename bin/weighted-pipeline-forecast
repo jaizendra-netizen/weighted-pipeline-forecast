@@ -1,0 +1,23 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require_relative '../lib/weighted_pipeline_forecast'
+
+args = ARGV.dup
+stages = WeightedPipelineForecast::DEFAULT_STAGES
+quota = nil
+if args.include?('-h') || args.include?('--help') || args.empty?
+  warn "usage: weighted-pipeline-forecast deals.csv [--quota 500000] [--stages discovery=0.1,proposal=0.4,commit=0.9]\nCSV columns: amount, stage. More: https://www.onegtmlab.dev/glossary/sales-forecast"
+  exit 2
+end
+while (i = args.index { |a| a.start_with?('--') })
+  flag = args.delete_at(i)
+  val = args.delete_at(i)
+  case flag
+  when '--quota' then quota = Float(val)
+  when '--stages' then stages = WeightedPipelineForecast.parse_stages(val)
+  else abort "unknown option #{flag}"
+  end
+end
+r = WeightedPipelineForecast.from_csv(File.read(args[0]), stages, quota: quota)
+print WeightedPipelineForecast.render(r, stages)
